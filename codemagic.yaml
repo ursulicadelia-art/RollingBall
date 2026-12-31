@@ -1,0 +1,10 @@
+workflows:
+  android-debug:
+    name: Android Debug Build
+    instance_type: mac_mini_m1
+    scripts:
+      - name: Test and build APK
+        script: |
+          gradle testDebugUnitTest assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
