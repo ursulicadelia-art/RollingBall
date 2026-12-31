@@ -4,23 +4,27 @@ Plan și reguli de lucru pentru oricine (om sau agent AI) modifică proiectul.
 
 ## 1. Scop
 
-Joc Android pentru telefon, în portret: o bilă aflată în partea de jos a ecranului înaintează
-pe un drum. La intervale aleatorii apar ramificații la stânga, la dreapta sau în ambele părți.
-Jucătorul poate intra pe o ramificație și continuă pe ea, unde apar alte ramificații, la nesfârșit.
+Joc Android pentru telefon, în portret: **„Fugi de pisică”**. Un ghem de ață, aflat în partea de
+jos a ecranului, înaintează pe un drum cu ramificații, urmărit de o pisică. Jucătorul virează la
+stânga sau la dreapta ca să scape cât mai mult timp și să-și bată recordul.
 
-## 2. Regulile jocului (versiunea 1)
+## 2. Regulile jocului (versiunea 2)
 
 | Regulă | Comportament |
 |---|---|
-| Mișcare | Bila înaintează singură, cu viteză constantă (3 lățimi de drum pe secundă). |
+| Mișcare | Ghemul înaintează singur; viteza crește de la 3 la 6 lățimi de drum pe secundă. |
 | Ramificații | La fiecare 5–9 lățimi de drum; 40% stânga, 40% dreapta, 20% ambele. |
+| Fundături | 35% dintre intersecții (nu primele două) au zid în față: trebuie virat. |
 | Alegere | Glisare stânga/dreapta, sau atingere pe jumătatea stângă/dreaptă, înainte de intersecție. |
-| Fără comandă | Bila continuă drept. |
+| Fără comandă | Merge drept; la o fundătură se lovește de zid. |
 | Comandă spre o parte inexistentă | Se ignoră la următoarea intersecție. |
-| Comandă întârziată | Se acceptă dacă bila a trecut cu cel mult 0,5 lățimi de drum de intersecție. |
+| Comandă întârziată | Se acceptă dacă a trecut cu cel mult 0,5 lățimi de drum de intersecție (la zid: până la lovire). |
+| Pisica | Pornește la 2,4 lățimi în urmă și se apropie încet. Un viraj reușit o îndepărtează cu 0,4. |
+| Lovire de zid | Ghemul ricoșează pe o ramificație, iar pisica se apropie cu 1; telefonul vibrează. |
 | Viraj | Ramificația devine drumul principal; camera se rotește 90° în 0,35 s. |
-| Scor | Distanța parcursă și numărul de ramificații luate. |
-| Final | Nu există „game over”; drumul este infinit. |
+| Final | Pisica prinde ghemul la distanța 0,6. O atingere pornește o rundă nouă. |
+| Scor | Distanța parcursă; recordul se păstrează pe telefon. |
+| Revenire în aplicație | Jocul așteaptă o atingere înainte să continue. |
 
 ## 3. Arhitectură
 
@@ -32,7 +36,7 @@ MainActivity  ->  GameView (desen, atingere, buclă de cadre)  ->  Game (reguli)
   Poziția bilei se măsoară de-a lungul drumului curent, în lățimi de drum. La viraj, originea
   se mută în intersecție, deci nu sunt necesare coordonate globale.
 - `GameView.kt` desenează cu `Canvas`, fără motor de joc și fără imagini. Bila stă mereu la
-  80% din înălțime; drumul se mișcă sub ea. La viraj, lumea este rotită în jurul bilei, așa că
+  66% din înălțime, ca pisica să aibă loc în spate; drumul se mișcă sub el. La viraj, lumea este rotită în jurul bilei, așa că
   ramificația aleasă pornește din aceeași poziție de pe ecran și se rotește lin în sus.
 - `MainActivity.kt` gestionează ecranul complet și pauza/reluarea.
 
@@ -82,19 +86,19 @@ Automat (Codemagic): `gradle testDebugUnitTest assembleDebug`.
 
 Manual, pe telefon:
 
-- [ ] Aplicația pornește pe tot ecranul, cu bila jos, și drumul se mișcă.
-- [ ] Glisarea și atingerea intră pe ramificația corectă, cu rotire lină.
-- [ ] Fără comandă, bila merge drept.
-- [ ] Pe drumul nou apar alte ramificații.
-- [ ] După trimiterea în fundal, jocul reia din același loc.
+- [ ] Aplicația pornește pe tot ecranul, cu ghemul și pisica, iar drumul se mișcă.
+- [ ] Glisarea și atingerea intră pe ramificația corectă, cu rotire lină; pisica ia și ea virajul.
+- [ ] La o fundătură fără comandă, ghemul ricoșează, telefonul vibrează și pisica se apropie.
+- [ ] Când pisica prinde ghemul apare ecranul final; o atingere pornește o rundă nouă.
+- [ ] Recordul rămâne după închiderea aplicației.
+- [ ] După trimiterea în fundal, jocul așteaptă o atingere și reia din același loc.
 
 ## 9. Plan pe etape
 
-- [x] **Etapa 1 – prototip:** drum infinit, ramificații, viraje, scor, iconiță, teste, Codemagic.
-- [ ] **Etapa 2 – verificare:** primul build verde și testarea pe telefon; reglarea vitezei,
-  a distanței dintre ramificații și a sensibilității la glisare.
-- [ ] **Etapa 3 – provocare (de confirmat):** viteză crescătoare, obstacole sau capăt de drum,
-  „game over”, cel mai bun scor salvat.
-- [ ] **Etapa 4 – aspect (de confirmat):** perspectivă, decor, sunet, vibrație, buton de pauză.
+- [x] **Etapa 1 – prototip:** drum infinit, ramificații, viraje, iconiță, teste, Codemagic.
+- [x] **Etapa 2 – „Fugi de pisică”:** urmărire, fundături, viteză crescătoare, record.
+- [ ] **Etapa 3 – verificare:** build verde și testare pe telefon; reglarea dificultății.
+- [ ] **Etapa 4 – distracție (de confirmat):** peștișori care opresc pisica, bălți, animații,
+  sunet, iconiță cu pisică.
 - [ ] **Etapa 5 – distribuție (opțional):** APK semnat cu cheie proprie; pentru Google Play
   este nevoie de un targetSdk mai nou (se actualizează tot setul de versiuni).

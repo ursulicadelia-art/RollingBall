@@ -2,8 +2,12 @@
 <resources>
     <string name="app_name">RollingBall</string>
     <string name="hud_distance">Distanță: %1$d m</string>
-    <string name="hud_turns">Ramificații: %1$d</string>
+    <string name="hud_record">Record: %1$d m</string>
     <string name="hint_swipe">Glisează stânga sau dreapta</string>
-    <string name="hint_before">înainte de o intersecție</string>
-    <string name="game_description">Joc: o bilă pe un drum cu ramificații</string>
+    <string name="hint_before">La fundături, virează!</string>
+    <string name="caught_title">Te-a prins pisica!</string>
+    <string name="new_record">Record nou!</string>
+    <string name="restart">Atinge ca să o iei de la capăt</string>
+    <string name="resume">Atinge ca să continui</string>
+    <string name="game_description">Joc: un ghem de ață fuge de o pisică</string>
 </resources>
